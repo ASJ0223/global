@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글로벌 커리어 가이드: 외국계 기업 취업 전략</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#003366', // 짙은 네이비 (신뢰감)
+                        'secondary-gray': '#F4F7F9', // 밝은 배경색
+                        'accent-gold': '#FFC300', // 강조색
+                        'category-bg': '#E0E7FF', // 카테고리 버튼 배경색
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 커스텀 스타일 및 타이포그래피 */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50%;
+            height: 4px;
+            background-color: #FFC300; /* accent-gold */
+            border-radius: 9999px;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tab-button {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        /* 카테고리 버튼 스타일 */
+        .category-button {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            white-space: nowrap;
+            background-color: #E0E7FF; /* category-bg */
+        }
+        .category-button.active {
+            background-color: #003366; /* primary-blue */
+            color: #FFC300; /* accent-gold */
+            font-weight: 700;
+        }
+        .category-button:hover:not(.active) {
+            background-color: #C5D4FF;
+        }
+        /* 회사 탭 버튼 스타일 */
+        .company-tab-button {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .company-tab-button.active {
+            background-color: #003366; /* primary-blue */
+            color: #FFC300; /* accent-gold */
+            font-weight: 700;
+        }
+        .company-tab-button:hover:not(.active) {
+            background-color: #E0E7FF; /* Light hover */
+        }
+        /* 탭 컨테이너 스크롤링 */
+        #categoryTabs, #companyTabs {
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        #categoryTabs::-webkit-scrollbar, #companyTabs::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+    </style>
+</head>
+<body class="bg-secondary-gray font-sans text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold text-primary-blue">
+                <span class="text-accent-gold">Global</span> Career Map
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#definition" class="text-gray-600 hover:text-primary-blue transition duration-200">외국계 기업 이해</a>
+                <a href="#advantages" class="text-gray-600 hover:text-primary-blue transition duration-200">대기업 비교</a>
+                <a href="#list" class="text-gray-600 hover:text-primary-blue transition duration-200">유망 기업</a>
+                <a href="#recruitment" class="text-gray-600 hover:text-primary-blue transition duration-200">채용 특징</a>
+                <a href="#search" class="text-gray-600 hover:text-primary-blue transition duration-200">정보 탐색</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Hero Section -->
+        <section class="text-center mb-16 bg-white p-10 rounded-xl card-shadow">
+            <h2 class="text-5xl font-extrabold text-primary-blue mb-4 leading-snug">
+                외국계 기업, 당신의 글로벌 커리어 첫걸음
+            </h2>
+            <p class="text-xl text-gray-600 mb-6">
+                수평적 문화, 글로벌 기회, 그리고 확실한 성과 보상. 새로운 커리어 대안을 탐색하세요.
+            </p>
+            <a href="#list" class="inline-block bg-primary-blue text-white font-bold py-3 px-8 rounded-lg transition duration-300 hover:bg-accent-gold hover:text-primary-blue">
+                유망 기업 리스트 바로가기
+            </a>
+        </section>
+
+        <!-- Section 1: 외국계 기업의 정의와 장점 -->
+        <section id="definition" class="mb-16">
+            <h3 class="text-3xl font-bold text-primary-blue mb-8 section-title">1. 외국계 기업의 정의와 핵심 장점</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Definition Card -->
+                <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-accent-gold">
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">외국계 기업(Foreign-Invested Company) 정의</h4>
+                    <p class="text-gray-700 leading-relaxed">
+                        외국계 기업이란 **외국인 또는 외국 법인이 투자한 한국 법인**을 의미합니다. 한국에 본사를 두고 있지만, 실질적인 경영 주체나 자본이 해외에 있는 경우가 많습니다. 국내 중견기업의 규모를 가진 곳도 많으며, 글로벌 본사의 전략과 시스템을 따르는 것이 특징입니다.
+                    </p>
+                </div>
+                <!-- Advantages Card -->
+                <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-accent-gold">
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">주요 매력 포인트</h4>
+                    <ul class="space-y-3 text-gray-700 list-disc pl-5">
+                        <li><strong class="text-primary-blue">수평적 조직 문화:</strong> 직급보다 역할 중심으로 소통하며, 불필요한 관행이 적습니다.</li>
+                        <li><strong class="text-primary-blue">성과 중심 보상:</strong> 개인의 기여도에 따른 확실한 보상 시스템이 잘 구축되어 있습니다.</li>
+                        <li><strong class="text-primary-blue">글로벌 네트워크:</strong> 해외 본사 및 지사와의 협업을 통해 국제적인 업무 경험을 쌓을 수 있습니다.</li>
+                        <li><strong class="text-primary-blue">워라밸 보장:</strong> 유연 근무제나 휴가 사용의 자유도가 높은 편입니다.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <hr class="my-12 border-gray-300">
+
+        <!-- Section 2: 대기업 대비 장점 -->
+        <section id="advantages" class="mb-16">
+            <h3 class="text-3xl font-bold text-primary-blue mb-8 section-title">2. 대기업 대비 외국계 기업의 장점 분석</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Advantage 1 -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <div class="text-2xl font-bold text-accent-gold mb-2">① 직무 전문성 강화</div>
+                    <p class="text-sm text-gray-600">
+                        대기업이 순환 보직을 통해 조직 전체를 이해시킨다면, 외국계는 **개인의 R&R(Role & Responsibility)이 명확**합니다. 이는 특정 직무의 깊은 전문성을 빠르게 쌓고 싶은 커리어에 유리합니다.
+                    </p>
+                </div>
+                <!-- Advantage 2 -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <div class="text-2xl font-bold text-accent-gold mb-2">② 빠른 의사결정 구조</div>
+                    <p class="text-sm text-gray-600">
+                        대부분 한국 지사는 본사의 큰 전략을 '실행'하는 역할에 집중하므로, 국내 대기업의 다단계 결재 시스템보다 **실무 차원의 의사결정이 빠르고 유연**합니다.
+                    </p>
+                </div>
+                <!-- Advantage 3 -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <div class="text-2xl font-bold text-accent-gold mb-2">③ 글로벌 커리어 이동 용이</div>
+                    <p class="text-sm text-gray-600">
+                        능력을 인정받으면 해외 본사 또는 다른 지사로 **트랜스퍼(Transfer) 기회**가 상대적으로 많습니다. 이는 국내 대기업 대비 가장 큰 커리어 확장성입니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-300">
+
+        <!-- Section 3: 우수/유망 외국계 기업 분석 (동적 탭) -->
+        <section id="list" class="mb-16">
+            <h3 class="text-3xl font-bold text-primary-blue mb-8 section-title">3. 우수/유망 외국계 기업 50곳 분석</h3>
+            <p class="mb-6 text-gray-600">
+                주요 업종별로 분류된 50개 외국계 기업의 핵심 분석 정보입니다. 위에서 산업군을 선택한 후, 아래에서 기업명을 클릭하여 상세 내용을 확인해 보세요.
+            </p>
+            
+            <div class="bg-white rounded-xl card-shadow overflow-hidden">
+                <!-- Category Tabs Container -->
+                <div id="categoryTabs" class="flex flex-wrap p-3 border-b bg-secondary-gray">
+                    <!-- Category buttons rendered here by JavaScript -->
+                </div>
+
+                <!-- Company Tabs Container -->
+                <div id="companyTabs" class="flex flex-wrap p-3 border-b bg-gray-50 border-t border-gray-200 min-h-[50px]" style="overflow-x: auto;">
+                    <p class="text-gray-500 text-sm italic p-2">↑ 위에서 산업군을 선택해 주세요.</p>
+                </div>
+
+                <!-- Content Area (Company Details) -->
+                <div id="companyDetails" class="p-6 min-h-[200px]">
+                    <!-- Details will be rendered here by JavaScript -->
+                    <p class="text-gray-500 text-center py-10">기업을 선택하면 상세 분석 및 취업 팁이 표시됩니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-300">
+
+        <!-- Section 4: 외국계 기업 정보 탐색 방법 -->
+        <section id="search" class="mb-16">
+            <h3 class="text-3xl font-bold text-primary-blue mb-8 section-title">4. 핵심 정보 탐색 채널 활용법</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Channel 1: People & Job -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h4 class="text-xl font-semibold text-primary-blue mb-3">① 피플앤잡 (People & Job)</h4>
+                    <p class="text-sm text-gray-600 mb-2">
+                        **가장 전문적인 외국계 기업 채용 플랫폼**입니다. 국내에서는 찾기 힘든 유니크한 공고, 헤드헌터를 통한 채용 제안 등 외국계 기업 채용 정보에 특화되어 있습니다.
+                    </p>
+                    <a href="https://www.peoplenjob.com" target="_blank" class="text-accent-gold hover:underline text-sm font-medium">사이트 바로가기 &rarr;</a>
+                </div>
+                <!-- Channel 2: LinkedIn -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h4 class="text-xl font-semibold text-primary-blue mb-3">② 링크드인 (LinkedIn)</h4>
+                    <p class="text-sm text-gray-600 mb-2">
+                        **글로벌 채용 담당자(Recruiter)와 직접 소통**하는 통로입니다. 프로필을 이력서처럼 관리하고 네트워킹을 통해 채용 제안을 받거나, '간편 지원' 기능으로 쉽게 지원할 수 있습니다.
+                    </p>
+                    <a href="https://www.linkedin.com" target="_blank" class="text-accent-gold hover:underline text-sm font-medium">사이트 바로가기 &rarr;</a>
+                </div>
+                <!-- Channel 3: Company Page & Global News -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h4 class="text-xl font-semibold text-primary-blue mb-3">③ 공식 웹사이트 및 글로벌 매체</h4>
+                    <p class="text-sm text-gray-600 mb-2">
+                        채용 공고뿐만 아니라, 지원하고자 하는 기업의 **글로벌 전략(EVP)**과 **비즈니스 동향**을 파악하는 것이 중요합니다. 이는 면접에서 당신의 이해도를 높여줍니다.
+                    </p>
+                    <span class="text-xs text-gray-500">Google 검색 결과를 활용하여 최신 트렌드 파악</span>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-300">
+
+        <!-- Section 5: 외국계 기업 채용 특징 및 준비 방법 (2025 트렌드 반영) -->
+        <section id="recruitment" class="mb-16">
+            <h3 class="text-3xl font-bold text-primary-blue mb-8 section-title">5. 외국계 기업 채용 특징 및 준비 전략</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Characteristics -->
+                <div class="bg-white p-8 rounded-xl card-shadow">
+                    <h4 class="text-2xl font-semibold text-gray-900 mb-4">채용의 주요 특징 (2025 트렌드)</h4>
+                    <ul class="space-y-4 text-gray-700 list-disc pl-5">
+                        <li><strong class="text-primary-blue">경력직 우대 및 수시 채용:</strong> 대기업의 공채와 달리, 결원이 생기면 바로 채용하는 수시 채용이 주를 이루며, **신입보다 경력직 채용 의지가 뚜렷**합니다.</li>
+                        <li><strong class="text-primary-blue">스킬(Skill) 기반 HRD로 전환:</strong> 학력/전공보다 **직무 관련 핵심 스킬** 보유 여부가 중요합니다. 내부 인재 육성을 위한 L&D(학습 및 개발)가 핵심 트렌드입니다.</li>
+                        <li><strong class="text-primary-blue">컬처 핏(Culture Fit) 강조:</strong> 신입/경력 모두 **조직 문화 적합성**이 중요한 평가 항목입니다. 수평적이고 자율적인 문화에 빠르게 적응할 수 있는지 평가합니다.</li>
+                        <li><strong class="text-primary-blue">AI 활용 증가:</strong> AI가 채용 툴로 활용되면서 이력서 선별, 초기 평가 자동화가 늘어날 수 있습니다. 하지만 **인간적인 연결**과 **고급 인재 전략**은 여전히 리크루터의 영역입니다.</li>
+                    </ul>
+                </div>
+                
+                <!-- Preparation -->
+                <div class="bg-white p-8 rounded-xl card-shadow">
+                    <h4 class="text-2xl font-semibold text-gray-900 mb-4">효과적인 취업 준비 방법</h4>
+                    <ul class="space-y-4 text-gray-700 list-disc pl-5">
+                        <li><strong class="text-primary-blue">영문 이력서/커버레터 필수:</strong> 국문뿐만 아니라, 글로벌 스탠다드에 맞는 영문 이력서(Resume)와 자기소개서(Cover Letter)를 준비해야 합니다.</li>
+                        <li><strong class="text-primary-blue">직무 경험 포트폴리오 구축:</strong> 신입이라도 인턴, 계약직, 프로젝트 경험을 통해 해당 직무에서 **성과를 낸 경험(Action + Result)**을 명확히 정리하세요.</li>
+                        <li><strong class="text-primary-blue">실용적인 외국어 능력:</strong> 면접은 물론, 입사 후 글로벌 동료와의 커뮤니케이션에 필요한 **비즈니스 회화 능력**을 갖추는 것이 중요합니다.</li>
+                        <li><strong class="text-primary-blue">EVP(직원 가치 제안) 이해:</strong> 회사의 공식 웹사이트나 채용 공고를 통해 회사가 강조하는 가치(EVP)를 파악하고, 면접 시 **자신이 그 가치에 어떻게 기여할 수 있는지** 설명해야 합니다.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-primary-blue text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="text-sm">
+                본 정보는 '한국진출 외국계 기업 심층분석 보고서' 및 2025년 글로벌 HR 트렌드 검색 결과를 바탕으로 구성되었습니다. <br>
+                모든 채용 정보는 해당 기업의 공식 채널을 통해 최종 확인하시기 바랍니다.
+            </p>
+            <div class="mt-4 text-xs opacity-75">
+                © 2025 Global Career Initiative. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Dynamic Tab Content -->
+    <script>
+        // PDF/CSV 자료를 기반으로 선별하고, 취준생 관점에서 재구성한 50개 기업 상세 데이터
+        const companyData = [
+            { id: 1, name: "마이크로소프트 코리아", category: "IT/소프트웨어", hq: "미국", business: "클라우드, AI 솔루션", products: "Windows, Azure, Office 365", feature: "<strong>[성장 분야/강점]</strong> Azure 클라우드와 AI 솔루션(Copilot)이 핵심 성장 동력. <strong>[채용 특징]</strong> 기술 영업(Sales) 및 솔루션 아키텍트 직군 수요 높음. 데이터 기반의 성과 평가가 명확하며, **자율 출퇴근 및 하이브리드 근무**가 정착된 수평적 문화." },
+            { id: 2, name: "구글 코리아", category: "IT/소프트웨어", hq: "미국", business: "검색엔진, 광고, 클라우드", products: "Google Search, Android, Chrome, Google Cloud", feature: "<strong>[업무 문화]</strong> 가장 자유롭고 창의적 문화를 지향하며 워라밸 우수. <strong>[준비 팁]</strong> 영어는 필수이며, **데이터 해석 및 전략적 사고 능력**을 중시. 'Gartner's Hype Cycle' 같은 글로벌 트렌드 지식을 갖추는 것이 유리." },
+            { id: 3, name: "아마존 웹 서비스 코리아", category: "IT/클라우드", hq: "미국", business: "클라우드 서비스, 빅데이터 분석", products: "AWS EC2, S3, RDS, Lambda", feature: "<strong>[업무 환경]</strong> 'Day 1' 정신 기반의 빠른 실행력 요구. **높은 업무 강도**가 있지만, 클라우드 기술 시장에서 경력 가치 최상급. <strong>[준비 팁]</strong> 기술 직군은 AWS 자격증(Certification)을, 비기술 직군은 데이터 분석 능력을 필수로 요구함." },
+            { id: 4, name: "세일즈포스 코리아", category: "IT/소프트웨어", hq: "미국", business: "CRM, 영업자동화", products: "Sales Cloud, Service Cloud, Marketing Cloud", feature: "<strong>[기술 트렌드]</strong> B2B SaaS 및 CRM 분야의 선두 주자. 연간 라이선스 기반의 안정적인 수익 구조. <strong>[문화]</strong> 'Ohana' 문화 기반의 팀워크와 다양성 강조. <strong>[성장 기회]</strong> 폭발적인 클라우드 시장 성장에 따른 커리어 고성장 기회." },
+            { id: 5, name: "오라클 코리아", category: "IT/소프트웨어", hq: "미국", business: "데이터베이스, ERP, 클라우드 인프라", products: "Oracle Database, ERP Cloud, Java", feature: "<strong>[주요 직무]</strong> 데이터베이스 관리 및 ERP 솔루션 컨설팅 직군이 핵심. <strong>[경력]</strong> 대형 고객사 대상의 레거시 시스템 경험과 클라우드 전환 컨설팅 경험을 동시에 쌓을 수 있음." },
+            { id: 6, name: "시스코 코리아", category: "IT/네트워크", hq: "미국", business: "네트워크 장비, 보안 솔루션", products: "Cisco Routers/Switches/Webex", feature: "<strong>[핵심 기술]</strong> 네트워크 인프라 및 사이버 보안 분야의 명실상부한 강자. <strong>[채용 특징]</strong> 체계적인 직무 교육과 멘토링 프로그램이 잘 되어 있어 신입/주니어에게도 기회가 열려 있음." },
+            { id: 7, name: "IBM 코리아", category: "IT/컨설팅", hq: "미국", business: "AI, 클라우드, 컨설팅 서비스", products: "IBM Cloud, Watson, Red Hat", feature: "<strong>[전략 변화]</strong> 최근 클라우드 및 AI(Watson) 컨설팅 중심으로 사업 재편. <strong>[강점]</strong> 금융, 공공 등 대형 고객 대상의 안정적인 컨설팅 프로젝트 경험 가능." },
+            { id: 8, name: "인텔 코리아", category: "반도체/장비", hq: "미국", business: "반도체 칩, 프로세서", products: "Core i 시리즈, Xeon, Optane", feature: "<strong>[미래 비전]</strong> CPU를 넘어 데이터센터, AI, 자율주행 등 미래 컴퓨팅 기술에 집중 투자. <strong>[필요 역량]</strong> 하드웨어/소프트웨어 통합 역량을 갖춘 엔지니어 수요 높음." },
+            { id: 9, name: "퀄컴 코리아", category: "반도체/장비", hq: "미국", business: "모바일 통신 칩셋", products: "Snapdragon, 5G Modems", feature: "<strong>[기술]</strong> 모바일 AP 및 5G, 6G 통신 기술 분야의 독점적 위치. <strong>[경력 특징]</strong> 무선 통신 분야의 최고 기술을 다룰 수 있으며, R&D 엔지니어에게 특히 매력적." },
+            { id: 10, name: "어플라이드 머티어리얼즈 코리아", category: "반도체/장비", hq: "미국", business: "반도체 제조 장비", products: "PVD, CVD, Etch Systems", feature: "<strong>[시장 위치]</strong> 글로벌 반도체 장비 1위 기업. 한국의 주요 고객사(삼성, SK하이닉스)와의 협력 프로젝트가 많음. <strong>[직무]</strong> 필드 서비스 엔지니어(FSE)의 역할 및 처우가 매우 중요함." },
+            { id: 11, name: "ASML 코리아", category: "반도체/장비", hq: "네덜란드", business: "EUV 노광 장비", products: "TWINSCAN, EUV Systems", feature: "<strong>[기술 독점]</strong> EUV(극자외선 노광장비) 독점 공급. <strong>[채용]</strong> 정밀 기계, 광학, 전자 공학 분야의 최고 수준 엔지니어를 선호. <strong>[문화]</strong> 네덜란드 본사 기반의 합리적이고 체계적인 업무 환경." },
+            { id: 12, name: "3M 코리아", category: "산업재/소비재", hq: "미국", business: "산업용품, 소비재, 헬스케어", products: "포스트잇, 스카치테이프, 필름", feature: "<strong>[특징]</strong> 6만 개 이상의 제품 포트폴리오를 가진 '발명의 회사'. <strong>[직무]</strong> R&D(연구개발) 및 기술 영업 직군이 핵심. 다양한 산업을 경험하며 멀티 포지셔닝이 가능." },
+            { id: 13, name: "P&G 코리아", category: "FMCG/소비재", hq: "미국", business: "생활용품, 미용제품", products: "Tide, Pampers, Gillette", feature: "<strong>[강점]</strong> 세계 최고 수준의 브랜드 및 마케팅 교육 시스템 보유. <strong>[커리어]</strong> 브랜드 매니저(BM) 직군이 매우 유명하며, 체계적인 경력 개발을 원하는 취준생에게 최적." },
+            { id: 14, name: "유니레버 코리아", category: "FMCG/소비재", hq: "영국", business: "식품, 미용, 생활용품", products: "Dove, Lipton, Rexona", feature: "<strong>[경영 가치]</strong> 지속 가능성(ESG) 경영을 가장 강조하는 기업 중 하나. <strong>[문화]</strong> 영국/네덜란드 기반의 유럽계 문화로, 유연한 근무 환경과 높은 워라밸 제공." },
+            { id: 15, name: "나이키 코리아", category: "스포츠/패션", hq: "미국", business: "스포츠 의류 및 용품", products: "에어맥스, 조던, 러닝화", feature: "<strong>[전략]</strong> D2C(소비자 직접 판매) 및 디지털 마케팅 강화에 집중. <strong>[직무]</strong> 스포츠 마케팅, 리테일 운영, 디지털 콘텐츠 전문가 수요 높음. 젊고 역동적인 기업 분위기." },
+            { id: 16, name: "코카콜라 코리아", category: "FMCG/식음료", hq: "미국", business: "음료 제조 및 판매", products: "Coca-Cola, Fanta, Sprite", feature: "<strong>[강점]</strong> 독보적인 브랜드 헤리티지와 마케팅 역량. <strong>[직무]</strong> 마케팅 및 영업 전략 직무가 핵심. 글로벌 본사의 강력한 시스템을 경험할 수 있음." },
+            { id: 17, name: "스타벅스 코리아 (SCK 컴퍼니)", category: "FMCG/식음료", hq: "미국", business: "커피 및 음료, 식품", products: "Coffee, Frappuccino", feature: "<strong>[직무]</strong> 리테일 운영 및 마케팅, IT 플랫폼 개발이 중요. <strong>[경력]</strong> 외식/리테일 분야에서 체계적인 매니지먼트 경험을 쌓기에 좋음. 높은 브랜드 충성도 기반." },
+            { id: 18, name: "이케아 코리아", category: "유통/리테일", hq: "스웨덴", business: "가구, 홈퍼니싱", products: "빌리 책장, 펙사 시스템", feature: "<strong>[문화]</strong> 스웨덴 기반의 낮은 위계질서, 'You(당신)' 호칭 문화. <strong>[경영]</strong> 지속 가능성 및 저가 전략이 특징. 유통 및 물류 시스템 분야의 전문성 강화에 유리." },
+            { id: 19, name: "화이자", category: "제약/바이오", hq: "미국", business: "신약 개발, 백신, 혁신 의약품", products: "코미나티, 팍스로비드, 리리카", feature: "<strong>[강점]</strong> 글로벌 팬데믹 이후 백신 및 혁신 신약 분야의 리더십 강화. <strong>[채용]</strong> MR(Medical Representative)과 임상 시험(Clinical Trial) 전문가 수요가 높음. 성과 기반의 미국식 문화." },
+            { id: 20, name: "머크 (MSD)", category: "제약/바이오", hq: "미국", business: "전문의약품, 백신", products: "키트루다, 가다실, 자누비아", feature: "<strong>[기술]</strong> 면역항암제 '키트루다'를 중심으로 강력한 R&D 파이프라인. <strong>[문화]</strong> 과학적 기반의 합리적인 의사결정 문화. 안정적인 글로벌 시스템 기반." },
+            { id: 21, name: "노바티스", category: "제약/바이오", hq: "스위스", business: "전문의약품, 바이오의약품", products: "코센틱스, 질레냐, 엔트레스토", feature: "<strong>[특징]</strong> 심혈관 및 면역학 분야에 집중하는 스위스계 제약사. <strong>[교육]</strong> 직원들의 교육 및 개발(L&D)에 대한 투자가 매우 적극적. 유럽계의 유연한 문화." },
+            { id: 22, name: "로슈", category: "제약/바이오", hq: "스위스", business: "항암제, 진단 솔루션", products: "허셉틴, 아바스틴, 맙테라", feature: "<strong>[강점]</strong> 항암제 및 진단 분야의 시너지를 통한 맞춤형 의료(Personalized Healthcare) 선도. <strong>[채용]</strong> 바이오 인포매틱스 및 데이터 분석 역량 중시. 연구 개발 중심." },
+            { id: 23, name: "사노피 아벤티스 코리아", category: "제약/바이오", hq: "프랑스", business: "당뇨, 희귀질환 치료제", products: "란투스, 듀피젠트", feature: "<strong>[강점]</strong> 당뇨병, 희귀질환 치료제 분야 강세. <strong>[문화]</strong> 프랑스계의 유연한 문화와 복지. <strong>[경영]</strong> ESG 경영을 통한 기업 이미지 강화 노력." },
+            { id: 24, name: "바이엘 코리아", category: "제약/바이오", hq: "독일", business: "처방 의약품, 컨슈머 헬스", products: "케렌디아, 자렐토", feature: "<strong>[특징]</strong> 헬스케어와 농업 과학을 아우르는 독일계 과학 기업. <strong>[직무]</strong> 넓은 사업 영역 덕분에 다양한 산업 경험 가능. 체계적인 독일식 시스템." },
+            { id: 25, name: "길리어드 사이언스 코리아", category: "제약/바이오", hq: "미국", business: "항바이러스제, 에이즈 치료제", products: "렘데시비르, 빅타비", feature: "<strong>[강점]</strong> 항바이러스제 분야의 독보적 기술력. <strong>[문화]</strong> 연구 중심의 전문적인 조직 문화. 성과에 따른 보상이 확실함." },
+            { id: 26, name: "존슨앤드존슨", category: "의료기기/제약", hq: "미국", business: "의료기기, 의약품, 헬스케어", products: "아큐브, 타이레놀, 리스테린", feature: "<strong>[사업]</strong> 제약, 의료기기, 소비자 건강 세 개 분야를 아우르는 복합 기업. <strong>[경력]</strong> 다양한 사업부 간의 직무 순환 및 커리어 이동 기회가 많음." },
+            { id: 27, name: "애보트 코리아", category: "의료기기/제약", hq: "미국", business: "심혈관, 진단, 영양 제품", products: "프리스타일 리브레, 압타밀", feature: "<strong>[강점]</strong> 연속혈당측정기(CGM) 등 진단 및 의료기기 기술에 집중. <strong>[문화]</strong> 성과 달성을 위한 높은 실행력과 빠른 의사결정 강조." },
+            { id: 28, name: "지멘스 헬시니어스 코리아", category: "의료기기/제약", hq: "독일", business: "의료 영상 장비 및 진단", products: "MAGNETOM, SOMATOM", feature: "<strong>[기술]</strong> 의료 영상 진단 장비 분야의 글로벌 강자. <strong>[직무]</strong> 고도의 전문성을 요구하는 기술 서비스 및 어플리케이션 직군이 핵심. 독일계의 안정성." },
+            { id: 29, name: "BMW 코리아", category: "자동차", hq: "독일", business: "자동차 판매, 금융 서비스", products: "3/5/X 시리즈, i 시리즈", feature: "<strong>[미래]</strong> 전동화 및 디지털 서비스 전환 가속화. <strong>[직무]</strong> 서비스/AS, 딜러 관리, 금융 서비스 등 다양한 직군 존재. **[준비]** 자동차 산업에 대한 깊은 이해 필수." },
+            { id: 30, name: "메르세데스-벤츠 코리아", category: "자동차", hq: "독일", business: "수입차 판매, 서비스", products: "S/E/C 클래스, EQ 시리즈", feature: "<strong>[브랜드]</strong> 최고급 럭셔리 자동차 브랜드 이미지. <strong>[채용]</strong> 고객 경험 관리(CX), 프리미엄 브랜드 마케팅 역량 중시. 안정적인 브랜드 파워." },
+            { id: 31, name: "아우디폭스바겐 코리아", category: "자동차", hq: "독일", business: "수입차 판매, 서비스", products: "아우디 A/Q 시리즈, 폭스바겐 티구안", feature: "<strong>[특징]</strong> 폭스바겐 그룹 산하의 여러 브랜드를 관리. <strong>[경력]</strong> 다양한 수입차 브랜드의 시장 전략 및 운영 경험 가능. 유럽계의 합리적인 근무 문화." },
+            { id: 32, name: "테슬라 코리아", category: "자동차", hq: "미국", business: "전기차, 에너지 솔루션", products: "모델 3, 모델 Y, 파워월", feature: "<strong>[문화]</strong> 실리콘밸리식의 수직적이지 않은, 빠르게 변화하는 IT 기업 문화. <strong>[직무]</strong> 소프트웨어, 충전 인프라, 직영 리테일 운영 직군이 핵심. **높은 자율성**과 **책임감** 요구." },
+            { id: 33, name: "르노 코리아 자동차", category: "자동차", hq: "프랑스", business: "자동차 제조 및 판매", products: "XM3, QM6", feature: "<strong>[특징]</strong> 국내 제조 기반을 가진 외국계 기업. <strong>[경력]</strong> 글로벌 전략과 국내 생산/판매 시스템을 동시에 경험 가능. 상대적으로 안정적인 고용." },
+            { id: 34, name: "도요타 코리아", category: "자동차", hq: "일본", business: "자동차 판매 및 서비스", products: "캠리, RAV4, 렉서스", feature: "<strong>[강점]</strong> 하이브리드 기술의 원조. 품질 관리(QC) 및 생산 시스템의 우수성이 특징. <strong>[문화]</strong> 일본 특유의 안정적이고 장기적인 고용 문화." },
+            { id: 35, name: "지멘스", category: "산업/기술", hq: "독일", business: "전력, 자동화, 디지털 인더스트리", products: "SIMATIC, SINUMERIK", feature: "<strong>[미래 산업]</strong> 디지털 인더스트리(DI)와 자동화 솔루션 분야 리더. <strong>[채용]</strong> IoT, 빅데이터 기반의 산업 자동화 기술 전문가 수요가 높음." },
+            { id: 36, name: "ABB 코리아", category: "산업/기술", hq: "스위스", business: "로봇, 전력 및 자동화 기술", products: "YuMi Robot, ABB Ability", feature: "<strong>[기술]</strong> 로봇 및 전력/자동화 기술 강자. <strong>[직무]</strong> 로봇 공학 및 스마트 팩토리 관련 엔지니어링 경력에 특화됨. 유럽계의 안정적 경영." },
+            { id: 37, name: "GE 코리아", category: "산업/기술", hq: "미국", business: "항공, 전력, 헬스케어", products: "GE Aviation Engines, Gas Turbines", feature: "<strong>[산업]</strong> 항공 엔진, 전력 등 대형 산업 인프라 분야 핵심. <strong>[경험]</strong> 넓은 사업 포트폴리오를 통해 다양한 산업 분야의 B2B 영업 및 관리 경험 가능." },
+            { id: 38, name: "화웨이 코리아", category: "IT/네트워크", hq: "중국", business: "통신 장비 및 솔루션", products: "5G Infrastructure, Enterprise Solutions", feature: "<strong>[강점]</strong> 5G 등 통신 인프라 분야에서 강력한 기술력. <strong>[문화]</strong> 공격적인 목표 달성을 중시하며, 높은 성과급을 제공하는 문화. 다소 높은 업무 강도." },
+            { id: 39, name: "베인앤드컴퍼니", category: "컨설팅", hq: "미국", business: "전략 컨설팅", products: "경영 전략, M&A 자문", feature: "<strong>[커리어]</strong> 입사 후 2~3년 내 타 산업/기업으로의 이직 기회가 가장 넓음. 연봉 및 성장 속도가 최상위. <strong>[채용 특징]</strong> 'Fit Interview'에서 팀워크, 리더십, 문제 해결 능력(Case Study)을 최우선으로 평가함." },
+            { id: 40, name: "보스턴컨설팅그룹 (BCG)", category: "컨설팅", hq: "미국", business: "경영 전략 컨설팅", products: "디지털 트랜스포메이션, 조직 설계", feature: "<strong>[문화]</strong> 학술적이고 지적인 분위기를 중시. <strong>[채용]</strong> 창의적인 문제 해결 능력과 논리적 커뮤니케이션 능력을 평가. 컨설팅 펌 중 유연성을 강조하는 편." },
+            { id: 41, name: "맥킨지앤드컴퍼니", category: "컨설팅", hq: "미국", business: "최고 경영 전략 자문", products: "기업 구조 개편, 신규 사업 전략", feature: "<strong>[위치]</strong> 글로벌 컨설팅 업계의 최고 권위. <strong>[경력]</strong> 주로 기업 CEO급의 최고 경영진을 대상으로 자문. <strong>[필요 역량]</strong> 최고 수준의 논리력, 압도적인 문제 해결 능력 요구." },
+            { id: 42, name: "딜로이트 컨설팅", category: "컨설팅", hq: "영국", business: "재무, 기술, 리스크 컨설팅", products: "감사, 세무, 전략 자문", feature: "<strong>[강점]</strong> 글로벌 Big 4 소속. 재무, 감사, IT 등 다양한 분야의 컨설팅 통합 제공. <strong>[직무]</strong> 전략부터 실행까지 폭넓은 경험 가능. 대규모 조직의 체계성을 갖춤." },
+            { id: 43, name: "샤넬 코리아", category: "명품/패션", hq: "프랑스", business: "럭셔리 패션, 뷰티, 향수", products: "의류, 가방, 향수, 화장품", feature: "<strong>[핵심 직무]</strong> VMD, 마케팅, 리테일 매니지먼트 직군이 핵심. <strong>[필요 역량]</strong> 브랜드 헤리티지에 대한 이해와 고급 고객 관리(CRM) 역량 필수. 문화는 명품 특유의 우아함과 프로페셔널리즘이 공존함." },
+            { id: 44, name: "루이비통 코리아", category: "명품/패션", hq: "프랑스", business: "럭셔리 가방, 의류, 액세서리", products: "핸드백, 가죽제품, 시계, 주얼리", feature: "<strong>[강점]</strong> LVMH 그룹의 핵심 브랜드. 명품 시장의 트렌드 세터 역할. <strong>[경력]</strong> 럭셔리 마케팅, PR, 리테일 분야의 최고 경험. 공격적인 마케팅 전략." },
+            { id: 45, name: "에르메스 코리아", category: "명품/패션", hq: "프랑스", business: "초고급 가죽제품, 의류, 액세서리", products: "버킨백, 켈리백, 스카프, 시계", feature: "<strong>[특징]</strong> 수공예 전통과 희소성을 중시하는 경영 철학. <strong>[문화]</strong> 조용하고 고급스러운 분위기, 직원 한 명 한 명의 전문성을 존중. 장기 근속자가 많음." },
+            { id: 46, name: "구찌 코리아", category: "명품/패션", hq: "이탈리아", business: "럭셔리 가방, 의류, 액세서리", products: "Marmont, Dionysus, GG Belts", feature: "<strong>[전략]</strong> Kering 그룹 소속. 강한 디지털 마케팅과 트렌디한 이미지로 젊은 고객층 공략. <strong>[준비 팁]</strong> 소셜 미디어 및 디지털 플랫폼 활용 능력이 중요. 패션 트렌드 민감도 요구." },
+            { id: 47, name: "까르띠에 코리아", category: "명품/패션", hq: "프랑스", business: "주얼리, 시계, 액세서리", products: "Love, Trinity, Tank Watch", feature: "<strong>[상품]</strong> 주얼리와 시계 분야의 명품. <strong>[직무]</strong> 고급 고객 대상의 1:1 세일즈 및 서비스 역량이 중요. 프리미엄 리테일 서비스 경력에 적합." },
+            { id: 48, name: "에스티로더 컴퍼니즈 코리아", category: "뷰티/화장품", hq: "미국", business: "화장품, 향수, 스킨케어", products: "Estee Lauder, MAC, Jo Malone", feature: "<strong>[강점]</strong> 다양한 럭셔리/매스 뷰티 브랜드(MAC, Jo Malone 등) 포트폴리오 관리. <strong>[직무]</strong> 브랜드 매니지먼트 및 디지털 마케팅 직군 수요 높음. 강력한 브랜드 교육 시스템." },
+            { id: 49, name: "L'ORÉAL 코리아", category: "뷰티/화장품", hq: "프랑스", business: "헤어, 스킨케어, 메이크업", products: "Lancome, Kiehl's, Maybelline", feature: "<strong>[강점]</strong> 글로벌 최대 뷰티 기업. 강력한 브랜드 교육 및 마케팅 시스템. <strong>[커리어]</strong> 체계적인 마케팅 전문가로 성장하기에 최적화된 환경. 여성 리더 비율이 높음." },
+            { id: 50, name: "PUMA 코리아", category: "스포츠/패션", hq: "독일", business: "스포츠웨어, 라이프스타일 제품", products: "Suede, RS-X, 의류 및 신발", feature: "<strong>[특징]</strong> 스포츠와 라이프스타일을 결합한 '스포티즘' 트렌드 주도. <strong>[문화]</strong> 젊고 수평적인 문화. <strong>[직무]</strong> 글로벌 트렌드를 반영하는 상품 기획 및 마케팅 직군 중요. 높은 워라밸." },
+            { id: 51, name: "HP 코리아", category: "IT/하드웨어", hq: "미국", business: "PC, 프린팅 솔루션", products: "HP Spectre, LaserJet", feature: "<strong>[강점]</strong> PC 및 프린팅 시장의 전통 강자. B2B 영업 및 기술 지원 직군이 중요. 안정적인 글로벌 공급망 관리 경험 가능." },
+            { id: 52, name: "델 테크놀로지스 코리아", category: "IT/하드웨어", hq: "미국", business: "서버, 스토리지, PC", products: "Dell EMC, Latitude", feature: "<strong>[사업 영역]</strong> 기업용 IT 인프라(서버, 스토리지)에 강점. B2B 솔루션 영업 및 컨설팅 커리어에 유리." },
+            { id: 53, name: "어도비 코리아", category: "IT/소프트웨어", hq: "미국", business: "크리에이티브 및 디지털 마케팅 솔루션", products: "Photoshop, Premiere Pro, Adobe Experience Cloud", feature: "<strong>[기술]</strong> 크리에이티브 및 디지털 경험(DX) 분야 리더. <strong>[채용]</strong> 디지털 마케팅 클라우드 솔루션 영업 및 기술 지원 전문가 수요 높음." },
+            { id: 54, name: "오토데스크 코리아", category: "IT/소프트웨어", hq: "미국", business: "디자인 및 엔지니어링 소프트웨어", products: "AutoCAD, Revit, Maya", feature: "<strong>[직무]</strong> 제조, 건축, 엔터테인먼트 산업의 기술 영업 및 교육 전문가 중요. 3D 모델링 및 BIM 기술 이해 필수." },
+            { id: 55, name: "에쓰오일", category: "에너지/화학", hq: "사우디아라비아", business: "정유 및 석유화학 제품 생산/판매", products: "휘발유, 경유, 석유화학 제품", feature: "<strong>[특징]</strong> 사우디 아람코가 대주주인 외국계 정유사. <strong>[강점]</strong> 중동 자본 기반의 안정적인 원유 공급 및 재무 구조. 플랜트 엔지니어링 및 무역 전문가에게 매력적." },
+            { id: 56, name: "엑손모빌 코리아", category: "에너지/화학", hq: "미국", business: "석유화학, 윤활유", products: "Mobil 1, Specialty Chemicals", feature: "<strong>[사업]</strong> 글로벌 최대 정유 화학 기업 중 하나. <strong>[직무]</strong> 산업재 B2B 영업 및 기술 영업 직군이 핵심. 체계적이고 보수적인 미국계 문화." },
+            { id: 57, name: "바스프 코리아", category: "에너지/화학", hq: "독일", business: "화학 제품, 기능성 소재", products: "촉매, 엔지니어링 플라스틱", feature: "<strong>[기술]</strong> 글로벌 화학 산업 리더. 다양한 첨단 화학 소재 기술 경험 가능. R&D 및 기술 영업 분야의 전문성 요구." },
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const companyTabsContainer = document.getElementById('companyTabs');
+            const categoryTabsContainer = document.getElementById('categoryTabs');
+            const companyDetailsContainer = document.getElementById('companyDetails');
+
+            // 1. Unique Categories 추출 및 정렬
+            const allCategories = [...new Set(companyData.map(c => c.category))].sort();
+
+            // 2. Category 버튼 렌더링
+            const renderCategoryTabs = () => {
+                categoryTabsContainer.innerHTML = ''; // 초기화
+                allCategories.forEach(category => {
+                    const button = document.createElement('button');
+                    button.textContent = category;
+                    button.className = 'category-button px-3 py-2 text-sm md:text-base text-primary-blue rounded-lg m-1 font-medium border border-primary-blue';
+                    button.setAttribute('data-category', category);
+
+                    button.addEventListener('click', () => {
+                        // 모든 카테고리 버튼 비활성화
+                        document.querySelectorAll('.category-button').forEach(btn => btn.classList.remove('active'));
+                        // 현재 버튼 활성화
+                        button.classList.add('active');
+                        // 해당 카테고리에 속한 기업 탭 렌더링
+                        renderCompanyTabs(category);
+                    });
+
+                    categoryTabsContainer.appendChild(button);
+                });
+            };
+
+            // 3. Company 탭 렌더링 함수
+            const renderCompanyTabs = (category) => {
+                const filteredCompanies = companyData.filter(c => c.category === category);
+                companyTabsContainer.innerHTML = ''; // 기업 탭 영역 초기화
+                companyDetailsContainer.innerHTML = `<p class="text-gray-500 text-center py-10">기업을 선택하면 상세 분석 및 취업 팁이 표시됩니다.</p>`; // 상세 정보 초기화
+
+                if (filteredCompanies.length === 0) {
+                    companyTabsContainer.innerHTML = `<p class="text-gray-500 text-sm italic p-2">선택한 산업군에 해당하는 기업 정보가 없습니다.</p>`;
+                    return;
+                }
+
+                // 기업 탭 버튼 렌더링
+                filteredCompanies.forEach((company, index) => {
+                    const button = document.createElement('button');
+                    button.textContent = company.name;
+                    button.className = 'company-tab-button px-4 py-2 text-sm md:text-base text-primary-blue bg-white rounded-lg m-1 font-medium border border-gray-200 hover:border-accent-gold';
+                    button.setAttribute('data-company-id', company.id);
+                    
+                    button.addEventListener('click', () => {
+                        displayCompanyDetails(company.id);
+                        // 클릭 시 탭 컨테이너의 스크롤 위치 조정
+                        button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    });
+
+                    companyTabsContainer.appendChild(button);
+                });
+
+                // 4. 해당 카테고리의 첫 번째 기업 상세 정보 표시
+                if (filteredCompanies.length > 0) {
+                    displayCompanyDetails(filteredCompanies[0].id);
+                }
+            };
+
+            // 5. 상세 정보 렌더링 함수
+            const displayCompanyDetails = (companyId) => {
+                const company = companyData.find(c => c.id === companyId);
+                if (!company) return;
+
+                // 탭 버튼 활성화 상태 업데이트
+                document.querySelectorAll('.company-tab-button').forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.classList.add('bg-white', 'text-primary-blue');
+                });
+                const activeButton = document.querySelector(`[data-company-id="${companyId}"]`);
+                if (activeButton) {
+                    activeButton.classList.add('active');
+                    activeButton.classList.remove('bg-white', 'text-primary-blue');
+                }
+
+                // 상세 내용 HTML 생성
+                companyDetailsContainer.innerHTML = `
+                    <h4 class="text-3xl font-bold text-primary-blue mb-4">${company.name}</h4>
+                    <div class="grid md:grid-cols-2 gap-4 text-gray-700">
+                        <!-- Left Column -->
+                        <div class="space-y-3 p-4 bg-secondary-gray rounded-lg">
+                            <p><strong><span class="text-accent-gold">|</span> 업종:</strong> ${company.category}</p>
+                            <p><strong><span class="text-accent-gold">|</span> 본사 국가:</strong> ${company.hq}</p>
+                            <p><strong><span class="text-accent-gold">|</span> 한국 사업 영역:</strong> ${company.business}</p>
+                            <p><strong><span class="text-accent-gold">|</span> 주요 제품/서비스:</strong> ${company.products}</p>
+                        </div>
+                        <!-- Right Column (Feature) -->
+                        <div class="p-4 bg-primary-blue text-white rounded-lg">
+                            <h5 class="text-xl font-semibold mb-2 border-b border-accent-gold pb-1">핵심 분석 및 취준생 팁</h5>
+                            <p class="leading-relaxed text-sm">${company.feature}</p>
+                        </div>
+                    </div>
+                `;
+            };
+
+            // 초기 로드: 카테고리 탭 렌더링
+            renderCategoryTabs();
+        });
+    </script>
+</body>
+</html>
